@@ -37,6 +37,31 @@ def init_db():
     with current_app.open_resource("schema.sql") as f:
         db.executescript(f.read().decode("utf8"))
 
+def upgrade_db():
+    """Add the status column to an existing database without data loss.
+    :return: True if the column was added, False if it already existed
+    """
+    db = get_db()
+    columns = [row["name"] for row in db.execute("PRAGMA table_info(post)")]
+
+    if "status" in columns:
+        return False
+
+    db.execute(
+        "ALTER TABLE post ADD COLUMN status TEXT NOT NULL DEFAULT 'published'"
+        " CHECK (status IN ('draft', 'published'))"
+    )
+    db.commit()
+    return True
+
+@click.command("upgrade-db")
+def upgrade_db_command():
+    """Upgrade an existing database for the drafts' module."""
+    if upgrade_db():
+        click.echo("Database upgraded.")
+    else:
+        click.echo("Database is already up to date.")
+
 
 @click.command("init-db")
 def init_db_command():
@@ -54,3 +79,4 @@ def init_app(app):
     """
     app.teardown_appcontext(close_db)
     app.cli.add_command(init_db_command)
+    app.cli.add_command(upgrade_db_command)
