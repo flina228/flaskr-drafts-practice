@@ -37,6 +37,7 @@ def init_db():
     with current_app.open_resource("schema.sql") as f:
         db.executescript(f.read().decode("utf8"))
 
+
 def upgrade_db():
     """Add the status column to an existing database without data loss.
     :return: True if the column was added, False if it already existed
@@ -53,6 +54,7 @@ def upgrade_db():
     )
     db.commit()
     return True
+
 
 @click.command("upgrade-db")
 def upgrade_db_command():

@@ -26,7 +26,6 @@ def index():
         " WHERE p.status = ?"
         " ORDER BY created DESC",
         (PUBLISHED,),
-
     ).fetchall()
     return render_template("blog/index.html", posts=posts)
 
@@ -68,12 +67,14 @@ def get_post(id, check_author=True):
 
     return post
 
+
 def redirect_after_save(status):
     """Send the author to the list that contains the saved post."""
     if status == DRAFT:
         return redirect(url_for("drafts.index"))
 
     return redirect(url_for("blog.index"))
+
 
 @bp.route("/create", methods=("GET", "POST"))
 @login_required
@@ -95,8 +96,7 @@ def create():
         else:
             db = get_db()
             db.execute(
-                "INSERT INTO post (title, body, author_id, status)"
-                " VALUES (?, ?, ?, ?)",
+                "INSERT INTO post (title, body, author_id, status) VALUES (?, ?, ?, ?)",
                 (title, body, g.user["id"], status),
             )
             db.commit()

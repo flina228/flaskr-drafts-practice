@@ -70,6 +70,7 @@ def test_upgrade_db_keeps_posts(app, runner):
 
     assert get_status(app, 1) == "published"
 
+
 @pytest.mark.parametrize(
     ("method", "path"),
     (("get", "/2"), ("get", "/2/update"), ("post", "/2/delete")),

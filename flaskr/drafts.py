@@ -44,8 +44,7 @@ def publish(id):
     """
     db = get_db()
     cursor = db.execute(
-        "UPDATE post SET status = ?"
-        " WHERE id = ? AND author_id = ? AND status = ?",
+        "UPDATE post SET status = ? WHERE id = ? AND author_id = ? AND status = ?",
         (PUBLISHED, id, g.user["id"], DRAFT),
     )
 
