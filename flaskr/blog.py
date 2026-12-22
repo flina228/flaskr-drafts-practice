@@ -56,6 +56,12 @@ def get_post(id, check_author=True):
     if post is None:
         abort(404, f"Post id {id} doesn't exist.")
 
+    # a draft doesn't exist for anyone but its author
+    is_author = g.user is not None and post["author_id"] == g.user["id"]
+
+    if post["status"] == DRAFT and not is_author:
+        abort(404, f"Post id {id} doesn't exist.")
+
     if check_author and post["author_id"] != g.user["id"]:
         abort(403)
 

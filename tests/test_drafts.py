@@ -69,3 +69,22 @@ def test_upgrade_db_keeps_posts(app, runner):
         assert "up to date" in runner.invoke(args=["upgrade-db"]).output
 
     assert get_status(app, 1) == "published"
+
+@pytest.mark.parametrize(
+    ("method", "path"),
+    (("get", "/2"), ("get", "/2/update"), ("post", "/2/delete")),
+)
+def test_foreign_draft_is_not_found(client, auth, method, path):
+    auth.login()
+    create_draft(client)
+    auth.logout()
+    auth.login("other", "other")
+    assert getattr(client, method)(path).status_code == 404
+
+
+def test_guest_cannot_read_draft(client, auth):
+    auth.login()
+    create_draft(client)
+    assert client.get("/2").status_code == 200
+    auth.logout()
+    assert client.get("/2").status_code == 404
