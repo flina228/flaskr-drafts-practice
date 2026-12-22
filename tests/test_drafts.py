@@ -95,3 +95,13 @@ def test_editor_keeps_current_status(client, auth):
     create_draft(client)
     response = client.get("/2/update")
     assert b'<option value="draft" selected>' in response.data
+
+
+@pytest.mark.parametrize("path", ("/create", "/1/update"))
+def test_unknown_status_is_rejected(app, client, auth, path):
+    auth.login()
+    data = {"title": "t", "body": "", "status": "abc"}
+    response = client.post(path, data=data)
+    assert response.status_code == 200
+    assert b"Unknown status." in response.data
+    assert get_status(app, 1) == "published"

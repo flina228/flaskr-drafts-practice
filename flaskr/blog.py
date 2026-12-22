@@ -11,6 +11,7 @@ from .auth import login_required
 from .db import get_db
 from .drafts import DRAFT
 from .drafts import PUBLISHED
+from .drafts import STATUSES
 
 bp = Blueprint("blog", __name__)
 
@@ -86,6 +87,8 @@ def create():
 
         if not title:
             error = "Title is required."
+        elif status not in STATUSES:
+            error = "Unknown status."
 
         if error is not None:
             flash(error)
@@ -123,6 +126,8 @@ def update(id):
 
         if not title:
             error = "Title is required."
+        elif status not in STATUSES:
+            error = "Unknown status."
 
         if error is not None:
             flash(error)
