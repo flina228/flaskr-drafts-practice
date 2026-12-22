@@ -96,6 +96,13 @@ def create():
     return render_template("blog/create.html")
 
 
+@bp.route("/<int:id>")
+def detail(id):
+    """Show a single post by its direct link."""
+    post = get_post(id, check_author=False)
+    return render_template("blog/detail.html", post=post)
+
+
 @bp.route("/<int:id>/update", methods=("GET", "POST"))
 @login_required
 def update(id):
