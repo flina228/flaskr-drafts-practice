@@ -88,3 +88,10 @@ def test_guest_cannot_read_draft(client, auth):
     assert client.get("/2").status_code == 200
     auth.logout()
     assert client.get("/2").status_code == 404
+
+
+def test_editor_keeps_current_status(client, auth):
+    auth.login()
+    create_draft(client)
+    response = client.get("/2/update")
+    assert b'<option value="draft" selected>' in response.data

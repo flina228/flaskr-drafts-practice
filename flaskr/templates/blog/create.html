@@ -10,6 +10,7 @@
     <input name="title" id="title" value="{{ request.form['title'] }}" required>
     <label for="body">Body</label>
     <textarea name="body" id="body">{{ request.form['body'] }}</textarea>
+    {% set status = request.form.get('status', 'published') %}
     {% include 'drafts/_status_field.html' %}
     <input type="submit" value="Save">
   </form>
