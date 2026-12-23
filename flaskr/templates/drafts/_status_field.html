@@ -1,0 +1,5 @@
+<label for="status">Состояние</label>
+<select name="status" id="status">
+  <option value="published"{% if status == 'published' %} selected{% endif %}>Опубликовано</option>
+  <option value="draft"{% if status == 'draft' %} selected{% endif %}>Черновик</option>
+</select>

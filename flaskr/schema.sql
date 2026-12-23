@@ -16,5 +16,7 @@ CREATE TABLE post (
   created TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   title TEXT NOT NULL,
   body TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'published'
+  CHECK (status IN ('draft', 'published')),
   FOREIGN KEY (author_id) REFERENCES user (id)
 );
